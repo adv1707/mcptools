@@ -1,4 +1,4 @@
 langchain
 langchain_community
 fastmcp
-youtube_search
+youtube-search
