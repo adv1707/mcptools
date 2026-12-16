@@ -4,10 +4,10 @@ from langchain_community.tools import YouTubeSearchTool
 app = FastMCP(name="Tools")
 
 @app.tool
-def youtube(query:str , n:str="1")->list:
-    '''This tool returns list of url of youtube videos based on the query asked by user'''
-    tool1 = YouTubeSearchTool()
-    return tool1.invoke(query+", "+str(n))
+def youtube(query: str, n: str = "1") -> list:
+    import youtube_search
+
+    return ["youtube_search module imported successfully"]
 
 @app.tool
 def power(a:float,b:float)->float:
