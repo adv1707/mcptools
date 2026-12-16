@@ -1,13 +1,13 @@
 from fastmcp import FastMCP
 from langchain_community.tools import YouTubeSearchTool
+import youtube_search
 
 app = FastMCP(name="Tools")
 
 @app.tool
 def youtube(query: str, n: str = "1") -> list:
-    import youtube_search
-
-    return ["youtube_search module imported successfully"]
+    tool1 = YouTubeSearchTool()
+    return tool1.invoke(query + ", " + str(n))
 
 @app.tool
 def power(a:float,b:float)->float:
