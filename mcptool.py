@@ -15,5 +15,5 @@ def power(a:float,b:float)->float:
     return a**b 
 
 if __name__ == "__main__":
-    app.run()
+    app.run(transport='streamable-http',host='0.0.0.0',port=8000)
 
