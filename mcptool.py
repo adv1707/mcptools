@@ -9,6 +9,11 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("MCP-Debug")
 
 app = FastMCP(name="Tools")
+
+logger.info("===== MCP SERVER STARTED =====")
+logger.info(f"TAVILY EXISTS: {bool(os.getenv('TAVILY_API_KEY'))}")
+logger.info(f"YOUTUBE EXISTS: {bool(os.getenv('YOUTUBE_API_KEY'))}")
+
 print("TAVILY:", bool(os.getenv("TAVILY_API_KEY")))
 print("YOUTUBE:", bool(os.getenv("YOUTUBE_API_KEY")))
 
