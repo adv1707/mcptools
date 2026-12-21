@@ -2,4 +2,5 @@ langchain
 langchain_community
 fastmcp
 youtube-search
-tavily
+tavily 
+transcriptapi
