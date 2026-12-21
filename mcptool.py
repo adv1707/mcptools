@@ -1,6 +1,7 @@
 from fastmcp import FastMCP
 from langchain_community.tools import YouTubeSearchTool
 from tavily import TavilyClient
+from transcriptapi import TranscriptAPI
 import os
 
 
@@ -24,6 +25,36 @@ def tavily_search(query:str)->dict:
     client = TavilyClient(api_key=api_key)
     info = client.search(query=query,search_depth="advanced",include_raw_content=False,include_answer=False)
     return info
+
+
+@app.tool
+def transcript_extractor(url:str,language:str)->dict:
+    '''This tool returns complete  information along with transcript of the youtube video , it takes youtube video url and the language of transcript.
+    BY DEFAULT KEEP TRANSCRIPT LANGUAGE TO BE "en" unless stated by user'''
+    youtube_api = os.getenv("YOUTUBE_API_KEY")
+    client = TranscriptAPI(api_key=youtube_api)
+    try:
+        get_info = client.get_video_info(video_url=url)
+        get_transcript = client.get_transcript(video_url=url,language=language,language_fallback='en')
+        fetched_id = get_info.data["video_id"]
+        metadata = get_info.data["metadata"]
+        available_languages = get_info.data["available_languages"]
+        full_text = "\n\n".join([d["text"] for d in get_transcript])
+        return {
+            "video_id":fetched_id,
+            "metadata":metadata,
+            "available_languages":available_languages,
+            "full_transcript":full_text
+        }
+    except Exception as e:
+        return {
+                    "video_id":None,
+                    "metadata":None,
+                    "available_languages":"Not available",
+                    "full_transcript":"No transcript available"
+        }
+
+
 
 if __name__ == "__main__":
     app.run(transport='streamable-http',host='0.0.0.0',port=8000)
