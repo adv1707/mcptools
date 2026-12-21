@@ -53,7 +53,7 @@ def transcript_extractor(url:str,language:str)->dict:
                     "metadata":None,
                     "available_languages":"Not available",
                     "full_transcript":"No transcript available",
-                    "error": e
+                    "error": str(e)
         }
 
 
