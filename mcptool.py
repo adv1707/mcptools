@@ -44,14 +44,16 @@ def transcript_extractor(url:str,language:str)->dict:
             "video_id":fetched_id,
             "metadata":metadata,
             "available_languages":available_languages,
-            "full_transcript":full_text
+            "full_transcript":full_text,
+            "error" : None
         }
     except Exception as e:
         return {
                     "video_id":None,
                     "metadata":None,
                     "available_languages":"Not available",
-                    "full_transcript":"No transcript available"
+                    "full_transcript":"No transcript available",
+                    "error": e
         }
 
 
