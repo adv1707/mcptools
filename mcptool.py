@@ -6,6 +6,14 @@ import os
 
 
 app = FastMCP(name="Tools")
+print("TAVILY:", bool(os.getenv("TAVILY_API_KEY")))
+print("YOUTUBE:", bool(os.getenv("YOUTUBE_API_KEY")))
+
+print("TAVILY LENGTH:",
+      len(os.getenv("TAVILY_API_KEY", "")))
+
+print("YOUTUBE LENGTH:",
+      len(os.getenv("YOUTUBE_API_KEY", "")))
 
 @app.tool
 def youtube(query:str , n:str="1")->list:
