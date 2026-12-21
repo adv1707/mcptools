@@ -36,7 +36,7 @@ def transcript_extractor(url:str,language:str)->dict:
     client = TranscriptAPI(api_key=youtube_api)
     try:
         get_info = client.get_video_info(video_url=url)
-        get_transcript = client.get_transcript(video_url=url,language=language,language_fallback='en')
+        get_transcript = client.get_transcript(video_url=url,language=language,language_fallback=True)
         fetched_id = get_info.data["video_id"]
         metadata = get_info.data["metadata"]
         available_languages = get_info.data["available_languages"]
