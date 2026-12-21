@@ -3,25 +3,10 @@ from langchain_community.tools import YouTubeSearchTool
 from tavily import TavilyClient
 from transcriptapi import TranscriptAPI
 import os
-import logging
 
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger("MCP-Debug")
 
 app = FastMCP(name="Tools")
 
-logger.info("===== MCP SERVER STARTED =====")
-logger.info(f"TAVILY EXISTS: {bool(os.getenv('TAVILY_API_KEY'))}")
-logger.info(f"YOUTUBE EXISTS: {bool(os.getenv('YOUTUBE_API_KEY'))}")
-
-print("TAVILY:", bool(os.getenv("TAVILY_API_KEY")))
-print("YOUTUBE:", bool(os.getenv("YOUTUBE_API_KEY")))
-
-print("TAVILY LENGTH:",
-      len(os.getenv("TAVILY_API_KEY", "")))
-
-print("YOUTUBE LENGTH:",
-      len(os.getenv("YOUTUBE_API_KEY", "")))
 
 @app.tool
 def youtube(query:str , n:str="1")->list:
@@ -38,8 +23,6 @@ def power(a:float,b:float)->float:
 def tavily_search(query:str)->dict:
     '''This tool is used to search the query on Web and get a dictionay containing results'''
     api_key = os.getenv("TAVILY_API_KEY")
-    logger.info(f"TAVILY KEY EXISTS: {bool(api_key)}")
-    logger.info(f"TAVILY KEY LENGTH: {len(api_key) if api_key else 0}")
     client = TavilyClient(api_key=api_key)
     info = client.search(query=query,search_depth="advanced",include_raw_content=False,include_answer=False)
     return info
@@ -50,8 +33,6 @@ def transcript_extractor(url:str,language:str)->dict:
     '''This tool returns complete  information along with transcript of the youtube video , it takes youtube video url and the language of transcript.
     BY DEFAULT KEEP TRANSCRIPT LANGUAGE TO BE "en" unless stated by user'''
     youtube_api = os.getenv("YOUTUBE_API_KEY")
-    logger.info(f"YOUTUBE KEY EXISTS: {bool(youtube_api)}")
-    logger.info(f"YOUTUBE KEY LENGTH: {len(youtube_api) if youtube_api else 0}")
     client = TranscriptAPI(api_key=youtube_api)
     try:
         get_info = client.get_video_info(video_url=url)
