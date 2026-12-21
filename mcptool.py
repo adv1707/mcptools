@@ -3,7 +3,7 @@ from langchain_community.tools import YouTubeSearchTool
 from tavily import TavilyClient
 import os
 
-api_key = os.getenv("TAVILY_API_KEY")
+
 app = FastMCP(name="Tools")
 
 @app.tool
@@ -20,6 +20,7 @@ def power(a:float,b:float)->float:
 @app.tool
 def tavily_search(query:str)->dict:
     '''This tool is used to search the query on Web and get a dictionay containing results'''
+    api_key = os.getenv("TAVILY_API_KEY")
     client = TavilyClient(api_key=api_key)
     info = client.search(query=query,search_depth="advanced",include_raw_content=False,include_answer=False)
     return info
